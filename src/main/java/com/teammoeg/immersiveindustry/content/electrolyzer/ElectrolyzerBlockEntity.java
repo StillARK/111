@@ -128,7 +128,7 @@ public class ElectrolyzerBlockEntity extends IEBaseBlockEntity implements
             sideConfigArray[d.ordinal()] = sideConfig.get(d).ordinal();
         nbt.putIntArray("sideConfig", sideConfigArray);
         if (!descPacket) {
-            nbt.put("result", result.save(provider));
+            nbt.put("result", result.saveOptional(provider));
             nbt.putInt("tickEnergy", tickEnergy);
             ContainerHelper.saveAllItems(nbt, inventory, provider);
         }
