@@ -1,0 +1,87 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.107'
+    id 'idea'
+}
+
+version = "${minecraft_version}-${mod_version}"
+group = 'com.teammoeg'
+base.archivesName = 'ImmersiveIndustry'
+
+compileJava.options.encoding = 'UTF-8'
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+            gameDirectory = file('run')
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+        }
+        server {
+            server()
+            gameDirectory = file('run')
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        immersiveindustry {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven { url = 'https://maven.neoforged.net/releases' }
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com/'
+    }
+    maven {
+        name = 'ModMaven'
+        url = 'https://modmaven.dev/'
+    }
+}
+
+dependencies {
+    compileOnly "blusunrize.immersiveengineering:ImmersiveEngineering:${ie_version}"
+    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${jei_version}"
+}
+
+processResources {
+    def toReplace = [
+            'version'      : project.version,
+            'mc_version'   : project.minecraft_version,
+            'ie_version'   : project.ie_version,
+    ]
+    inputs.properties(toReplace)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(toReplace)
+    }
+}
+
+jar {
+    manifest {
+        attributes([
+                'Specification-Title'     : 'Immersive Industry',
+                'Specification-Vendor'    : 'TeamMoeg',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.version,
+                'Implementation-Vendor'   : 'TeamMoeg',
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                'MixinConfigs'            : 'immersiveindustry.mixins.json'
+        ])
+    }
+}
+
+idea {
+    module.downloadSources = true
+    module.downloadJavadoc = true
+}

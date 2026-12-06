@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "immersiveindustry:block/burning_chamber_up",
+    "side": "immersiveindustry:block/burning_chamber"
+  }
+}

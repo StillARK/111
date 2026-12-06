@@ -1,0 +1,15 @@
+0.2.3:
+- Multiblocks are now non-movable by Create.
+
+0.2.2:
+- Buff steam turbine.
+- Chemical reactor.
+
+0.2.1:
+- Fix an issue on multiblock item
+
+0.2.0:
+- Upgrade to Minecraft 1.20.1, NeoForge/Forge 36.
+- Add sounds for machines.
+- Crucible has a fluid output slot now.
+- Machines are optimized.

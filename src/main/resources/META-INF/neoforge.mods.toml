@@ -1,0 +1,41 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "GPLv3"
+issueTrackerURL = "https://github.com/TeamMoegMC/ImmersiveIndustry/issues"
+
+[[mods]]
+modId = "immersiveindustry"
+version = "${file.jarVersion}"
+displayName = "Immersive Industry"
+authors = "[TeamMoeg] dashuaibia khjxiaogu YueSha"
+itemIcon = "immersiveindustry:electrolyzer"
+displayURL = "https://www.curseforge.com/minecraft/mc-mods/immersive-industry"
+description = '''
+Introduce more various process and energy production machines to Immersive Engineering.
+
+Discord: https://discord.gg/BWn6E94
+'''
+
+[[dependencies.immersiveindustry]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.164,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.immersiveindustry]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.immersiveindustry]]
+modId = "immersiveengineering"
+type = "required"
+versionRange = "[1.21.1-12.4.2-194,)"
+ordering = "BEFORE"
+side = "BOTH"
+
+[[mixins]]
+config = "immersiveindustry.mixins.json"
