@@ -28,7 +28,7 @@ import blusunrize.immersiveengineering.api.crafting.StackWithChance;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.common.crafting.ICondition.IContext;
+import net.neoforged.neoforge.common.conditions.ICondition.IContext;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 public class RotaryKilnRecipeSerializer extends IERecipeSerializer<RotaryKilnRecipe> {

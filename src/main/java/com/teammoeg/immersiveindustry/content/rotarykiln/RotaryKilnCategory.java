@@ -22,7 +22,7 @@ import com.teammoeg.immersiveindustry.IIContent;
 import com.teammoeg.immersiveindustry.IIMain;
 import com.teammoeg.immersiveindustry.util.LangUtil;
 
-import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -77,7 +77,7 @@ public class RotaryKilnCategory implements IRecipeCategory<RotaryKilnRecipe> {
         }
         IRecipeSlotBuilder fluidOut=builder.addSlot(RecipeIngredientRole.OUTPUT, 124, 4).setFluidRenderer(3200, false, 16, 47).setOverlay(TANK, 0, 0);
         if (!recipe.output_fluid.isEmpty()) {
-        	fluidOut.addIngredient(ForgeTypes.FLUID_STACK, recipe.output_fluid);
+        	fluidOut.addIngredient(NeoForgeTypes.FLUID_STACK, recipe.output_fluid);
 
         }
 	}

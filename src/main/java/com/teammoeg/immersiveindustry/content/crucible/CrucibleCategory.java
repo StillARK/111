@@ -25,7 +25,7 @@ import com.teammoeg.immersiveindustry.util.LangUtil;
 
 import blusunrize.immersiveengineering.client.ClientUtils;
 import blusunrize.immersiveengineering.common.util.compat.jei.JEIIngredientStackListBuilder;
-import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -90,7 +90,7 @@ public class CrucibleCategory implements IRecipeCategory<CrucibleRecipe> {
     public void setRecipe(IRecipeLayoutBuilder recipeLayout, CrucibleRecipe recipe, IFocusGroup ingredients) {
         IRecipeSlotBuilder fluidOut=recipeLayout.addSlot(RecipeIngredientRole.INPUT, 126, 9).setFluidRenderer(14400, false, 16, 47).setOverlay(TANK, 0, 0);
         if (recipe.output_fluid != FluidStack.EMPTY) {
-        	fluidOut.addIngredient(ForgeTypes.FLUID_STACK, recipe.output_fluid);
+        	fluidOut.addIngredient(NeoForgeTypes.FLUID_STACK, recipe.output_fluid);
         }
         JEISlotBuilder<ItemStack> itemInput=JEISlotBuilder.itemStack(recipeLayout, JEIIngredientStackListBuilder.make(recipe.inputs).build()).asInput();
         itemInput.addSlot(11,  9);

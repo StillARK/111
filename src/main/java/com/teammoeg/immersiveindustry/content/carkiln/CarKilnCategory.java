@@ -24,7 +24,7 @@ import com.teammoeg.immersiveindustry.util.JEISlotBuilder;
 import com.teammoeg.immersiveindustry.util.LangUtil;
 
 import blusunrize.immersiveengineering.common.util.compat.jei.JEIIngredientStackListBuilder;
-import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -74,7 +74,7 @@ public class CarKilnCategory implements IRecipeCategory<CarKilnRecipe> {
 		}
 		IRecipeSlotBuilder fluidSlot = builder.addSlot(RecipeIngredientRole.INPUT, 4, 10).setFluidRenderer(3200, false, 16, 47).setOverlay(TANK, 0, 0);
 		if (recipe.input_fluid!=null) {
-			fluidSlot.addIngredients(ForgeTypes.FLUID_STACK, recipe.input_fluid.getMatchingFluidStacks());
+			fluidSlot.addIngredients(NeoForgeTypes.FLUID_STACK, recipe.input_fluid.getMatchingFluidStacks());
 			//if (recipe.start_fluid_cost != 0)
 			//	fluidSlot.addTooltipCallback((l, t) -> t.add(LangUtil.translate("gui.jei.tooltip.immersiveindustry.start_cost", recipe.start_fluid_cost)));
 		}

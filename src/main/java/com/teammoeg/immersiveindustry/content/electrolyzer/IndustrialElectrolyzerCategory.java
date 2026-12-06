@@ -27,7 +27,7 @@ import com.teammoeg.immersiveindustry.util.JEISlotBuilder;
 import com.teammoeg.immersiveindustry.util.LangUtil;
 
 import blusunrize.immersiveengineering.common.util.compat.jei.JEIIngredientStackListBuilder;
-import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -88,10 +88,10 @@ public class IndustrialElectrolyzerCategory implements IRecipeCategory<Electroly
 		IRecipeSlotBuilder fluidIn=builder.addSlot(RecipeIngredientRole.INPUT, 4, 19).setFluidRenderer(1000, false, 16, 47).setOverlay(TANK, 0, 0);
 		IRecipeSlotBuilder fluidOut=builder.addSlot(RecipeIngredientRole.OUTPUT, 126, 19).setFluidRenderer(1000, false, 16, 47).setOverlay(TANK, 0, 0);
 		if (recipe.input_fluid != null) {
-        	fluidIn.addIngredients(ForgeTypes.FLUID_STACK, recipe.input_fluid.getMatchingFluidStacks());
+        	fluidIn.addIngredients(NeoForgeTypes.FLUID_STACK, recipe.input_fluid.getMatchingFluidStacks());
         }
         if (recipe.output_fluid != null) {
-        	fluidOut.addIngredient(ForgeTypes.FLUID_STACK, recipe.output_fluid);
+        	fluidOut.addIngredient(NeoForgeTypes.FLUID_STACK, recipe.output_fluid);
         }
 
 		

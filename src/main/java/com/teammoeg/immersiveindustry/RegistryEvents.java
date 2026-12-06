@@ -19,8 +19,9 @@
 package com.teammoeg.immersiveindustry;
 
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.EventBusSubscriber;
 
-@Mod.EventBusSubscriber(modid = IIMain.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = IIMain.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class RegistryEvents {
 //    @SubscribeEvent
 //    public static void registerBlocks(RegistryEvent.Register<Block> event) {

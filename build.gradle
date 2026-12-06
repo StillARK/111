@@ -52,6 +52,7 @@ repositories {
 dependencies {
     compileOnly "blusunrize.immersiveengineering:ImmersiveEngineering:${ie_version}"
     compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${jei_version}"
+    compileOnly "mezz.jei:jei-1.21.1-neoforge:${jei_version}"
 }
 
 processResources {
