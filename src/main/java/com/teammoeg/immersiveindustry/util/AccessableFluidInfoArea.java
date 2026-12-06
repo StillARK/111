@@ -12,7 +12,10 @@ public class AccessableFluidInfoArea extends FluidInfoArea implements Accessable
 	public AccessableFluidInfoArea(IFluidTank tank, Rect2i area, int overlayUMin, int overlayVMin, int overlayWidth, int overlayHeight, ResourceLocation overlayTexture) {
 		// IE 12 expects the overlay size, not the UV origin. Passing UV coordinates here
 		// draws a huge missing-texture rectangle across the screen.
-		super(tank, area, overlayWidth, overlayHeight, overlayTexture);
+		// IE 12's FluidInfoArea calls GuiGraphics.blitSprite, so this argument must be a
+		// GUI-atlas sprite id, not a full GUI texture path.
+		super(tank, area, overlayWidth, overlayHeight,
+				net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("immersiveengineering", "fermenter/tank_overlay"));
 		this.area=area;
 		this.tank=tank;
 	}

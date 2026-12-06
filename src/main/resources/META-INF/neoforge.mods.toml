@@ -43,5 +43,12 @@ side = "BOTH"
 modId = "immersiveengineering"
 mandatory = true
 versionRange = "[12.4.2,)"
-ordering = "BEFORE"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.immersiveindustry]]
+modId = "create"
+mandatory = false
+versionRange = "[6.0.0,)"
+ordering = "AFTER"
 side = "BOTH"
