@@ -17,10 +17,10 @@ import blusunrize.immersiveengineering.api.utils.CapabilityReference;
 import blusunrize.immersiveengineering.common.fluids.ArrayFluidHandler;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
-import net.minecraftforge.items.IItemHandler;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.items.IItemHandler;
 
 public class CrucibleState implements IMultiblockState {
 	//common properties
@@ -49,7 +49,7 @@ public class CrucibleState implements IMultiblockState {
 		fuelHandler=new StoredCapability<>(new RangedCheckedInputWrapper(inventory,4,5,(i,r)->CrucibleRecipe.getFuelTime(level.get(),r)>0));
 		outputHandler=new StoredCapability<>(new RangedOutputWrapper(inventory,5,6));
 		outputFluidHandler=new StoredCapability<>(ArrayFluidHandler.drainOnly(tank, capabilitySource.getMarkDirtyRunnable()));
-		outputFluidCap=CrucibleLogic.fluidout.getFacingCapability(capabilitySource, ForgeCapabilities.FLUID_HANDLER);
+		outputFluidCap=CrucibleLogic.fluidout.getFacingCapability(capabilitySource, Capabilities.FLUID_HANDLER);
 	}
 
 	public float getBurnProgress() {

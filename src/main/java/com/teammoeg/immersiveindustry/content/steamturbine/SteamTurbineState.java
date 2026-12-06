@@ -17,10 +17,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.energy.IEnergyStorage;
-import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 public class SteamTurbineState implements IMultiblockState{
 	public final static TagKey<Fluid> fluidTag=FluidTags.create(new ResourceLocation("forge", "steam"));
@@ -39,8 +39,8 @@ public class SteamTurbineState implements IMultiblockState{
 	public SteamTurbineState(IInitialMultiblockContext<SteamTurbineState> capabilitySource) {
 		ImmutableList.Builder<CapabilityReference<IEnergyStorage>> outputs = ImmutableList.builder();
 		
-		outputs.add(SteamTurbineLogic.ENERGY_OUT1.getFacingCapability(capabilitySource, ForgeCapabilities.ENERGY));
-		outputs.add(SteamTurbineLogic.ENERGY_OUT2.getFacingCapability(capabilitySource, ForgeCapabilities.ENERGY));
+		outputs.add(SteamTurbineLogic.ENERGY_OUT1.getFacingCapability(capabilitySource, Capabilities.ENERGY));
+		outputs.add(SteamTurbineLogic.ENERGY_OUT2.getFacingCapability(capabilitySource, Capabilities.ENERGY));
 		this.energyOutputs = outputs.build();
 		fluidCap=new StoredCapability<>(ArrayFluidHandler.fillOnly(tanks, capabilitySource.getMarkDirtyRunnable()));
 		

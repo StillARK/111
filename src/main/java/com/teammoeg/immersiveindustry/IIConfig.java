@@ -18,9 +18,9 @@
 
 package com.teammoeg.immersiveindustry;
 
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.config.ModConfig;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.fml.ModLoadingContext;
+import net.neoforged.fml.config.ModConfig;
 
 public class IIConfig {
 
@@ -30,20 +30,20 @@ public class IIConfig {
 
 
     public static class Server {
-        public final ForgeConfigSpec.DoubleValue electrolyzerBaseRate;
-        public final ForgeConfigSpec.DoubleValue rotaryKilnBaseRate;
-        public final ForgeConfigSpec.DoubleValue carKilnBaseRate;
-        public final ForgeConfigSpec.DoubleValue crucibleCoolDown;
-        public final ForgeConfigSpec.DoubleValue steamTurbineGenerator;
-        public final ForgeConfigSpec.DoubleValue steamTurbineSaturationRate;
-        public final ForgeConfigSpec.DoubleValue steamTurbineUnsaturationRate;
-        public final ForgeConfigSpec.DoubleValue steamTurbineSaturationMin;
-        public final ForgeConfigSpec.DoubleValue steamTurbineSaturationMax;
-        public final ForgeConfigSpec.IntValue steamTurbineInputMin;
-        public final ForgeConfigSpec.IntValue steamTurbineInputMax;
-        public final ForgeConfigSpec.DoubleValue electrodeCost;
-        public final ForgeConfigSpec.DoubleValue chemicalBaseRate;
-        Server(ForgeConfigSpec.Builder builder) {
+        public final ModConfigSpec.DoubleValue electrolyzerBaseRate;
+        public final ModConfigSpec.DoubleValue rotaryKilnBaseRate;
+        public final ModConfigSpec.DoubleValue carKilnBaseRate;
+        public final ModConfigSpec.DoubleValue crucibleCoolDown;
+        public final ModConfigSpec.DoubleValue steamTurbineGenerator;
+        public final ModConfigSpec.DoubleValue steamTurbineSaturationRate;
+        public final ModConfigSpec.DoubleValue steamTurbineUnsaturationRate;
+        public final ModConfigSpec.DoubleValue steamTurbineSaturationMin;
+        public final ModConfigSpec.DoubleValue steamTurbineSaturationMax;
+        public final ModConfigSpec.IntValue steamTurbineInputMin;
+        public final ModConfigSpec.IntValue steamTurbineInputMax;
+        public final ModConfigSpec.DoubleValue electrodeCost;
+        public final ModConfigSpec.DoubleValue chemicalBaseRate;
+        Server(ModConfigSpec.Builder builder) {
             electrolyzerBaseRate = builder.defineInRange("ElectrolyzerBaseTickEnergyRate", 1d, 0, Integer.MAX_VALUE);
             rotaryKilnBaseRate = builder.defineInRange("RotaryKilnBaseTickEnergyRate", 1d, 0, Integer.MAX_VALUE);
             carKilnBaseRate = builder.defineInRange("CarKilnBaseTickEnergyRate", 1d, 0, Integer.MAX_VALUE);
@@ -61,11 +61,11 @@ public class IIConfig {
         }
     }
 
-    public static final ForgeConfigSpec SERVER_CONFIG;
+    public static final ModConfigSpec SERVER_CONFIG;
     public static final Server SERVER;
 
     static {
-        ForgeConfigSpec.Builder COMMON_BUILDER = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder COMMON_BUILDER = new ModConfigSpec.Builder();
         SERVER = new Server(COMMON_BUILDER);
         SERVER_CONFIG = COMMON_BUILDER.build();
     }

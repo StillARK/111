@@ -2,8 +2,8 @@ package com.teammoeg.immersiveindustry.util;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.items.IItemHandlerModifiable;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 public record RecipeProcessResult<T extends Recipe<?>>(T recipe,ItemRecipeProcessResult item,FluidRecipeProcessResult fluid) {
 	public RecipeProcessResult(T recipe,ItemRecipeProcessResult item) {

@@ -12,7 +12,7 @@ import com.teammoeg.immersiveindustry.util.IIUtil;
 
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent.Context;
+import net.neoforged.neoforge.network.NetworkEvent.Context;
 
 public record IIContainerDataSync(List<ContainerDataPair> data) {
 

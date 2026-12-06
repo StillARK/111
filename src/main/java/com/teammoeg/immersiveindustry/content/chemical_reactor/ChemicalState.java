@@ -27,10 +27,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
-import net.minecraftforge.items.IItemHandler;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.items.IItemHandler;
 
 public class ChemicalState implements IMultiblockState {
 	class RecipeResetFluidTank extends FluidTank{
@@ -77,7 +77,7 @@ public class ChemicalState implements IMultiblockState {
 		CapabilityBuilder<IFluidHandler> fluid=capabilities.fluidHandler();
 		for(CapabilityFacing i:ChemicalLogic.out) {
 			ArrayFluidHandler todrain=ArrayFluidHandler.drainOnly(inTank[num++], capabilitySource.getMarkDirtyRunnable());
-			outputFluidCap.add(i.getFacingCapability(capabilitySource, ForgeCapabilities.FLUID_HANDLER));
+			outputFluidCap.add(i.getFacingCapability(capabilitySource, Capabilities.FLUID_HANDLER));
 			fluid.addCapability(i, todrain);
 		}
 		num=0;
@@ -90,7 +90,7 @@ public class ChemicalState implements IMultiblockState {
 		for(CapabilityFacing i:ChemicalLogic.itemin) {
 			item.addCapability(i, inputHandler);
 		}*/
-		outputItemCap=ChemicalLogic.itemout.getFacingCapability(capabilitySource, ForgeCapabilities.ITEM_HANDLER);
+		outputItemCap=ChemicalLogic.itemout.getFacingCapability(capabilitySource, Capabilities.ITEM_HANDLER);
 		//energyio definition
 		capabilities.energy().addCapability(ChemicalLogic.energy, energyStorage);
 		

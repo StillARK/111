@@ -2,9 +2,9 @@ package com.teammoeg.immersiveindustry.util;
 
 import java.util.List;
 
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 public record FluidRecipeProcessResult(List<FluidStack> operations) {
 	public void runOperations(IFluidHandler inventory) {

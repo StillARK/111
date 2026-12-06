@@ -15,10 +15,10 @@ import blusunrize.immersiveengineering.api.multiblocks.blocks.logic.IMultiblockS
 import blusunrize.immersiveengineering.api.utils.CapabilityReference;
 import blusunrize.immersiveengineering.common.fluids.ArrayFluidHandler;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
-import net.minecraftforge.items.IItemHandler;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.items.IItemHandler;
 
 public class RotaryKilnState implements IMultiblockState{
 	
@@ -50,8 +50,8 @@ public class RotaryKilnState implements IMultiblockState{
 		capabilities.energy()
 			.addCapability(RotaryKilnLogic.powerin, new WrappingEnergyStorage(energyStorage,true,false,capabilitySource.getMarkDirtyRunnable()));
 		
-		outInvCap=RotaryKilnLogic.itemout.getFacingCapability(capabilitySource, ForgeCapabilities.ITEM_HANDLER);
-		outFluidCap=RotaryKilnLogic.fluidout.getFacingCapability(capabilitySource, ForgeCapabilities.FLUID_HANDLER);
+		outInvCap=RotaryKilnLogic.itemout.getFacingCapability(capabilitySource, Capabilities.ITEM_HANDLER);
+		outFluidCap=RotaryKilnLogic.fluidout.getFacingCapability(capabilitySource, Capabilities.FLUID_HANDLER);
 	}
 
 	@Override

@@ -18,10 +18,10 @@ import blusunrize.immersiveengineering.api.utils.CapabilityReference;
 import blusunrize.immersiveengineering.common.fluids.ArrayFluidHandler;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
-import net.minecraftforge.items.IItemHandler;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.items.IItemHandler;
 
 public class IndustrialElectrolyzerState implements IMultiblockState {
 	//common properties
@@ -57,10 +57,10 @@ public class IndustrialElectrolyzerState implements IMultiblockState {
 			capabilitySource.getMarkDirtyRunnable().run();
 			recipe.onContainerChanged();
 		});
-		outFluidCap1=IndustrialElectrolyzerLogic.out1.getFacingCapability(capabilitySource, ForgeCapabilities.FLUID_HANDLER);
-		outFluidCap2=IndustrialElectrolyzerLogic.out2.getFacingCapability(capabilitySource, ForgeCapabilities.FLUID_HANDLER);
-		outInvCap1=IndustrialElectrolyzerLogic.out1.getFacingCapability(capabilitySource, ForgeCapabilities.ITEM_HANDLER);
-		outInvCap2=IndustrialElectrolyzerLogic.out2.getFacingCapability(capabilitySource, ForgeCapabilities.ITEM_HANDLER);
+		outFluidCap1=IndustrialElectrolyzerLogic.out1.getFacingCapability(capabilitySource, Capabilities.FLUID_HANDLER);
+		outFluidCap2=IndustrialElectrolyzerLogic.out2.getFacingCapability(capabilitySource, Capabilities.FLUID_HANDLER);
+		outInvCap1=IndustrialElectrolyzerLogic.out1.getFacingCapability(capabilitySource, Capabilities.ITEM_HANDLER);
+		outInvCap2=IndustrialElectrolyzerLogic.out2.getFacingCapability(capabilitySource, Capabilities.ITEM_HANDLER);
 		capabilities.fluidHandler()
 		.addCapability(IndustrialElectrolyzerLogic.in1,inFluidHandler1)
 		.addCapability(IndustrialElectrolyzerLogic.in2,inFluidHandler2)

@@ -6,7 +6,7 @@ import com.teammoeg.immersiveindustry.util.IIBaseContainer;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent.Context;
+import net.neoforged.neoforge.network.NetworkEvent.Context;
 
 public record IIContainerOperation(int containerId, short buttonId, int state) {
 

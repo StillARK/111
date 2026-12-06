@@ -42,11 +42,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
-import net.minecraftforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.capabilities.Capability;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.util.LazyOptional;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 public class CrucibleLogic implements IClientTickableComponent<CrucibleState>, IMultiblockLogic<CrucibleState>, IServerTickableComponent<CrucibleState> {
 
@@ -292,7 +292,7 @@ public class CrucibleLogic implements IClientTickableComponent<CrucibleState>, I
 
 	@Override
 	public <T> LazyOptional<T> getCapability(IMultiblockContext<CrucibleState> ctx, CapabilityPosition position, Capability<T> cap) {
-		if (cap == ForgeCapabilities.ITEM_HANDLER) {
+		if (cap == Capabilities.ITEM_HANDLER) {
 
 			if (position.posInMultiblock().getY() <= 1)
 				return ctx.getState().fuelHandler.cast(ctx);
@@ -301,7 +301,7 @@ public class CrucibleLogic implements IClientTickableComponent<CrucibleState>, I
 			else
 				return ctx.getState().outputHandler.cast(ctx);
 		}
-		if (cap == ForgeCapabilities.FLUID_HANDLER) {
+		if (cap == Capabilities.FLUID_HANDLER) {
 			if (fluidout.isCapabilityPosition(position))
 				return ctx.getState().outputFluidHandler.cast(ctx);
 		}

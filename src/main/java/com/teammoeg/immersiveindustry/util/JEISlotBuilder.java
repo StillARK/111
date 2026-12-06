@@ -12,7 +12,7 @@ import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 public class JEISlotBuilder<T> {
 	public static record JEISlotBuilderBuilder<T>(IRecipeLayoutBuilder layout,IIngredientType<T> type,List<List<T>> ingredients){

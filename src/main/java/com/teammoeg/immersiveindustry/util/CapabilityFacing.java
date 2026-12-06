@@ -6,7 +6,7 @@ import blusunrize.immersiveengineering.api.multiblocks.blocks.util.MultiblockFac
 import blusunrize.immersiveengineering.api.multiblocks.blocks.util.RelativeBlockFace;
 import blusunrize.immersiveengineering.api.utils.CapabilityReference;
 import net.minecraft.core.BlockPos;
-import net.minecraftforge.common.capabilities.Capability;
+import net.neoforged.neoforge.capabilities.Capability;
 /**
  * CapabilityFacing
  * A convienice class for capablity and position handling

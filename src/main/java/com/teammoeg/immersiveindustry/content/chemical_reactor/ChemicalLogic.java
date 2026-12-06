@@ -29,13 +29,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
-import net.minecraftforge.items.IItemHandlerModifiable;
+import net.neoforged.neoforge.capabilities.Capability;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.util.LazyOptional;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 public class ChemicalLogic implements IClientTickableComponent<ChemicalState>, IMultiblockLogic<ChemicalState>, IServerTickableComponent<ChemicalState> {
 
@@ -179,7 +179,7 @@ public class ChemicalLogic implements IClientTickableComponent<ChemicalState>, I
 	@Override
 	public <T> LazyOptional<T> getCapability(IMultiblockContext<ChemicalState> ctx, CapabilityPosition position, Capability<T> cap) {
 		//specially handle input as it is hard to represent with a bunch of positions
-		if(cap==ForgeCapabilities.ITEM_HANDLER&&position.posInMultiblock().getY()==3) {
+		if(cap==Capabilities.ITEM_HANDLER&&position.posInMultiblock().getY()==3) {
 			return ctx.getState().inputHandler.cast(ctx);
 		}
 		//back to normal logic

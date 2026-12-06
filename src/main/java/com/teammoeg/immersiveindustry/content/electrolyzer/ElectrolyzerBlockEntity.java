@@ -65,14 +65,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.energy.IEnergyStorage;
-import net.minecraftforge.fluids.FluidType;
-import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
-import net.minecraftforge.items.IItemHandler;
+import net.neoforged.neoforge.capabilities.Capability;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.util.LazyOptional;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.items.IItemHandler;
 
 public class ElectrolyzerBlockEntity extends IEBaseBlockEntity implements
         IIEInventory, IEServerTickableBE,
@@ -213,13 +213,13 @@ public class ElectrolyzerBlockEntity extends IEBaseBlockEntity implements
     @Override
     public <C> LazyOptional<C> getCapability(@Nonnull Capability<C> capability, @Nullable Direction facing) {
         if (facing != null) {
-            if (capability == ForgeCapabilities.ENERGY) {
+            if (capability == Capabilities.ENERGY) {
                 return energyCap.cast();
             }
-            if (capability == ForgeCapabilities.FLUID_HANDLER && sideConfig.get(facing) == IEEnums.IOSideConfig.INPUT) {
+            if (capability == Capabilities.FLUID_HANDLER && sideConfig.get(facing) == IEEnums.IOSideConfig.INPUT) {
                 return tankCap.cast();
             }
-            if (capability == ForgeCapabilities.ITEM_HANDLER) {
+            if (capability == Capabilities.ITEM_HANDLER) {
                 return invHandler.cast();
             }
         }

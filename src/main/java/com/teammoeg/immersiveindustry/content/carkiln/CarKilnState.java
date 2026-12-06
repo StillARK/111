@@ -22,11 +22,11 @@ import blusunrize.immersiveengineering.api.utils.CapabilityReference;
 import blusunrize.immersiveengineering.common.fluids.ArrayFluidHandler;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.ItemStackHandler;
-import net.minecraftforge.items.wrapper.RangedWrapper;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 
 public class CarKilnState implements IMultiblockState {
 
@@ -58,7 +58,7 @@ public class CarKilnState implements IMultiblockState {
 		resultwrap=new RangedWrapper(inventory,4,9);
 		RangedCheckedInputWrapper inwrap=new RangedCheckedInputWrapper(inventory,0,4,(i,t)->CarKilnRecipe.isValidInput(level.get(), t));
 		for(CapabilityFacing i:CarKilnLogic.outputItemCaps) {
-			outputItemCap.add(i.getFacingCapability(capabilitySource, ForgeCapabilities.ITEM_HANDLER));
+			outputItemCap.add(i.getFacingCapability(capabilitySource, Capabilities.ITEM_HANDLER));
 			itemHandler.addCapability(i, outwrap);
 		}
 		for(CapabilityFacing i:CarKilnLogic.inputItemCaps) {

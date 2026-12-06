@@ -10,12 +10,12 @@ import com.mojang.datafixers.util.Pair;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.env.IMultiblockContext;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.util.CapabilityPosition;
 import blusunrize.immersiveengineering.api.multiblocks.blocks.util.StoredCapability;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.energy.IEnergyStorage;
-import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.items.IItemHandler;
+import net.neoforged.neoforge.capabilities.Capability;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.util.LazyOptional;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandler;
 
 public class CapabilityProcessor {
 	private static interface CapabilityQuery<T>{
@@ -108,13 +108,13 @@ public class CapabilityProcessor {
 		return new CapabilityBuilder<T>(this,cap);
 	}
 	public CapabilityBuilder<IItemHandler> itemHandler(){
-		return addCapabilities(ForgeCapabilities.ITEM_HANDLER);
+		return addCapabilities(Capabilities.ITEM_HANDLER);
 	}
 	public CapabilityBuilder<IFluidHandler> fluidHandler(){
-		return addCapabilities(ForgeCapabilities.FLUID_HANDLER);
+		return addCapabilities(Capabilities.FLUID_HANDLER);
 	}
 	public CapabilityBuilder<IEnergyStorage> energy(){
-		return addCapabilities(ForgeCapabilities.ENERGY);
+		return addCapabilities(Capabilities.ENERGY);
 	}
 	public <T> LazyOptional<T> getCapability(Capability<T> cap,CapabilityPosition pos,IMultiblockContext<?> ctx) {
 		CapabilityQuery<?> qry=capabilities.get(cap);

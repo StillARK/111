@@ -3,8 +3,8 @@ package com.teammoeg.immersiveindustry.util;
 import blusunrize.immersiveengineering.client.gui.info.FluidInfoArea;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.IFluidTank;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.IFluidTank;
 
 public class AccessableFluidInfoArea extends FluidInfoArea implements AccessableInfoArea<FluidStack> {
 	Rect2i area;

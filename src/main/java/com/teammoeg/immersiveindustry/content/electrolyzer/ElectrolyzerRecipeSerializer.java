@@ -30,8 +30,8 @@ import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.crafting.conditions.ICondition.IContext;
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.common.crafting.ICondition.IContext;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 public class ElectrolyzerRecipeSerializer extends IERecipeSerializer<ElectrolyzerRecipe> {
     @Override

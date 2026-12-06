@@ -104,11 +104,11 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraftforge.common.extensions.IForgeMenuType;
-import net.minecraftforge.common.util.Lazy;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.common.util.Lazy;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.registries.RegistryObject;
 
 public class IIContent {
 
@@ -298,7 +298,7 @@ public class IIContent {
     	public static <T extends AbstractContainerMenu, BE extends BlockEntity> RegistryObject<MenuType<T>> register(String name, BEMenuFactory<T, BE> factory) {
     		MutableObject<RegistryObject<MenuType<T>>> i=new MutableObject<>();
     		
-    		RegistryObject<MenuType<T>> type=MENU_TYPES.register(name, () -> IForgeMenuType.create((id, inv, pb) -> factory.get(i.getValue().get(),id, inv)));
+    		RegistryObject<MenuType<T>> type=MENU_TYPES.register(name, () -> IMenuTypeExtension.create((id, inv, pb) -> factory.get(i.getValue().get(),id, inv)));
     		i.setValue(type);
     		return type;
     	}
