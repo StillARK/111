@@ -10,8 +10,9 @@ public class AccessableFluidInfoArea extends FluidInfoArea implements Accessable
 	Rect2i area;
 	IFluidTank tank;
 	public AccessableFluidInfoArea(IFluidTank tank, Rect2i area, int overlayUMin, int overlayVMin, int overlayWidth, int overlayHeight, ResourceLocation overlayTexture) {
-		// IE 12 infers the overlay size from the area; only the UV origin is passed on.
-		super(tank, area, overlayUMin, overlayVMin, overlayTexture);
+		// IE 12 expects the overlay size, not the UV origin. Passing UV coordinates here
+		// draws a huge missing-texture rectangle across the screen.
+		super(tank, area, overlayWidth, overlayHeight, overlayTexture);
 		this.area=area;
 		this.tank=tank;
 	}
