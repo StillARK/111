@@ -1,0 +1,15 @@
+{
+  "type": "immersiveindustry:rotary_kiln",
+  "input": {
+    "item": "minecraft:coal"
+  },
+  "result": {
+    "id": "immersiveengineering:coal_coke"
+  },
+  "result_fluid": {
+    "id": "immersiveengineering:creosote",
+    "amount": 500
+  },
+  "time": 900,
+  "tickEnergy": 56
+}

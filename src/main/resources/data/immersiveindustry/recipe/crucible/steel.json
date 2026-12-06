@@ -1,0 +1,16 @@
+{
+  "type": "immersiveindustry:crucible",
+  "inputs": [
+    {
+      "tag": "c:dusts/iron"
+    },
+    {
+      "item": "minecraft:calcite"
+    }
+  ],
+  "result": {
+    "id": "immersiveengineering:ingot_steel"
+  },
+  "time": 1200,
+  "temperature": 1500
+}

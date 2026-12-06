@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "immersiveengineering:circuit_board"
+    },
+    "b": {
+      "item": "immersiveengineering:wirecoil_copper"
+    },
+    "c": {
+      "tag": "c:ingots/silver"
+    },
+    "d": {
+      "tag": "c:ingots/gold"
+    },
+    "e": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    "cbc",
+    "dbd",
+    "eae"
+  ],
+  "result": {
+    "id": "immersiveindustry:electrolyzer"
+  },
+  "show_notification": true
+}

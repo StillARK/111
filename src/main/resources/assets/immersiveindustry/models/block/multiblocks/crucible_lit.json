@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "immersiveindustry:block/multiblocks/crucible_cup_lit",
+    "side": "immersiveindustry:block/multiblocks/crucible_cup_lit"
+  },
+  "loader": "neoforge:obj",
+  "model": "immersiveindustry:models/block/multiblocks/crucible.obj",
+  "automatic_culling": false,
+  "flip_v": true
+}

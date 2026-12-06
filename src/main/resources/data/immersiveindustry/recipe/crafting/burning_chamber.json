@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "tag": "c:plates/iron"
+    },
+    "b": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "aba",
+    "bab",
+    "aba"
+  ],
+  "result": {
+    "id": "immersiveindustry:burning_chamber",
+    "count": 2
+  },
+  "show_notification": true
+}

@@ -1,0 +1,17 @@
+{
+  "type": "immersiveindustry:electrolyzer",
+  "fluid": {
+    "tag": "c:redstone_acid",
+    "amount": 1000
+  },
+  "result_fluid": {
+    "id": "minecraft:water",
+    "amount": 1000
+  },
+  "result": {
+    "id": "minecraft:redstone",
+    "count": 4
+  },
+  "large_only": true,
+  "time": 200
+}

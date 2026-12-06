@@ -1,0 +1,14 @@
+{
+  "type": "immersiveindustry:rotary_kiln",
+  "input": {
+    "tag": "minecraft:logs"
+  },
+  "result": {
+    "id": "minecraft:charcoal"
+  },
+  "result_fluid": {
+    "id": "immersiveengineering:creosote",
+    "amount": 250
+  },
+  "time": 800
+}
